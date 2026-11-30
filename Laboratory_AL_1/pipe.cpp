@@ -4,16 +4,18 @@ using namespace std;
 
 int Truba::nextId = 1;
 
+// Конструктор по умолчанию.
 Truba::Truba()
     : id(0), nazvanie(""), dlina(0.0), diametr(0), v_remonte(false) {
 }
 
+// Конструктор с параметрами.
 Truba::Truba(const string& nazvanie, double dlina, int diametr)
     : id(nextId++), nazvanie(nazvanie), dlina(dlina),
     diametr(diametr), v_remonte(false) {
 }
 
-// Сохранение трубы в том же текстовом формате, который использовался раньше.
+// Сохранение трубы в текстовый файл.
 void Truba::save(ostream& fayl) const {
     fayl << id << endl;
     fayl << nazvanie << endl;
@@ -29,6 +31,7 @@ bool Truba::load(istream& fayl) {
     }
 
     fayl >> ws;
+
     if (!getline(fayl, nazvanie)) {
         return false;
     }
@@ -56,12 +59,8 @@ void pokazat_trubu(int id, const Truba& truba) {
 
 // Добавление трубы.
 void dobavit_trubu(unordered_map<int, Truba>& trubi) {
-    string nazvanie;
-
     cout << "Введите название трубы: ";
-    cin >> ws;
-    getline(cin, nazvanie);
-    log_fayl << nazvanie << endl;
+    string nazvanie = vvod_stroki();
 
     cout << "Введите длину (км): ";
     double dlina = vvod_drobnogo(0.1, 100000.0);
@@ -76,7 +75,9 @@ void dobavit_trubu(unordered_map<int, Truba>& trubi) {
     truba.setRepair(v_remonte);
 
     int id = truba.getId();
+
     trubi.emplace(id, truba);
+
     cout << "Труба успешно добавлена! Её ID: " << id << "\n";
 }
 
@@ -91,6 +92,7 @@ void redaktirovat_trubu(unordered_map<int, Truba>& trubi) {
     int id = vvod_celogo(1, 100000);
 
     auto it = trubi.find(id);
+
     if (it == trubi.end()) {
         cout << "Ошибка: Труба с таким ID не найдена!\n";
         return;
@@ -99,7 +101,9 @@ void redaktirovat_trubu(unordered_map<int, Truba>& trubi) {
     cout << "Труба в ремонте? (Сейчас: "
         << (it->second.isInRepair() ? 1 : 0)
         << "). Введите 1 (да) или 0 (нет): ";
+
     it->second.setRepair(vvod_celogo(0, 1));
+
     cout << "Статус трубы обновлен!\n";
 }
 
@@ -122,7 +126,6 @@ void udalit_trubu(unordered_map<int, Truba>& trubi) {
 }
 
 // Пакетное редактирование или удаление найденных труб.
-// set хранит уникальные ID без повторений.
 void paketnoe_redaktirovanie_trub(
     unordered_map<int, Truba>& trubi,
     const set<int>& naydennie_id) {
@@ -132,6 +135,7 @@ void paketnoe_redaktirovanie_trub(
     cout << "2 - Удалить найденные трубы\n";
     cout << "0 - Ничего не делать (вернуться в меню)\n";
     cout << "Ваш выбор: ";
+
     int deystvie = vvod_celogo(0, 2);
 
     if (deystvie == 0) {
@@ -141,6 +145,7 @@ void paketnoe_redaktirovanie_trub(
     cout << "1 - Применить ко ВСЕМ найденным трубам\n";
     cout << "2 - Выбрать конкретные трубы по ID\n";
     cout << "Ваш выбор: ";
+
     int rezhim = vvod_celogo(1, 2);
 
     set<int> vibrannie_id;
@@ -151,6 +156,7 @@ void paketnoe_redaktirovanie_trub(
     else {
         while (true) {
             cout << "Введите ID трубы из найденных (0 - завершить выбор): ";
+
             int id = vvod_celogo(0, 100000);
 
             if (id == 0) {
@@ -174,6 +180,7 @@ void paketnoe_redaktirovanie_trub(
 
     if (deystvie == 1) {
         cout << "Установить статус 'в ремонте' для выбранных труб? (1 - да, 0 - нет): ";
+
         bool noviy_status = vvod_celogo(0, 1);
 
         for (int id : vibrannie_id) {
@@ -202,16 +209,15 @@ void poisk_trub(unordered_map<int, Truba>& trubi) {
     cout << "1 - По названию\n";
     cout << "2 - По признаку 'в ремонте'\n";
     cout << "Ваш выбор: ";
+
     int vibor = vvod_celogo(1, 2);
 
     set<int> naydennie_id;
 
     if (vibor == 1) {
-        string poisk_nazvanie;
         cout << "Введите название (или часть названия) трубы: ";
-        cin >> ws;
-        getline(cin, poisk_nazvanie);
-        log_fayl << poisk_nazvanie << endl;
+
+        string poisk_nazvanie = vvod_stroki();
 
         for (const auto& para : trubi) {
             if (para.second.getNazvanie().find(poisk_nazvanie) != string::npos) {
@@ -221,6 +227,7 @@ void poisk_trub(unordered_map<int, Truba>& trubi) {
     }
     else {
         cout << "Искать трубы в ремонте? (1 - да, 0 - нет): ";
+
         bool poisk_remont = vvod_celogo(0, 1);
 
         for (const auto& para : trubi) {
@@ -240,7 +247,7 @@ void poisk_trub(unordered_map<int, Truba>& trubi) {
             pokazat_trubu(id, trubi.at(id));
         }
 
-        // После поиска запускается пакетная обработка, как в первоначальной версии.
+        // После поиска запускается пакетная обработка найденных труб.
         paketnoe_redaktirovanie_trub(trubi, naydennie_id);
     }
 }

@@ -1,13 +1,16 @@
 #pragma once
+
 #include <fstream>
 #include <iostream>
 #include <string>
 #include <unordered_map>
 
-// Общий файл логирования и функция проверки целочисленного ввода определены в main.cpp.
+// Общий файл логирования и функции ввода определены в main.cpp.
 extern std::ofstream log_fayl;
+
 int vvod_celogo(int min_znachenie, int max_znachenie);
 double vvod_drobnogo(double min_znachenie, double max_znachenie);
+std::string vvod_stroki();
 
 // Класс компрессорной станции.
 class Stanciya {
@@ -22,16 +25,34 @@ private:
 
 public:
     Stanciya();
+
     Stanciya(const std::string& nazvanie, int vsego_cehov,
         int rabochih_cehov, int klass);
 
-    static void resetId() { nextId = 1; }
+    static void resetId() {
+        nextId = 1;
+    }
 
-    int getId() const { return id; }
-    const std::string& getNazvanie() const { return nazvanie; }
-    int getVsegoCehov() const { return vsego_cehov; }
-    int getRabochihCehov() const { return rabochih_cehov; }
-    int getKlass() const { return klass; }
+    int getId() const {
+        return id;
+    }
+
+    const std::string& getNazvanie() const {
+        return nazvanie;
+    }
+
+    int getVsegoCehov() const {
+        return vsego_cehov;
+    }
+
+    int getRabochihCehov() const {
+        return rabochih_cehov;
+    }
+
+    int getKlass() const {
+        return klass;
+    }
+
     double getProcentNezadeystvovannyhCehov() const;
 
     bool zapustit_ceh();

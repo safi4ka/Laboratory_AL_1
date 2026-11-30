@@ -3,7 +3,6 @@
 #include <fstream>
 #include <clocale>
 #include <unordered_map>
-
 #ifdef _WIN32
 #include <windows.h>
 #endif
@@ -13,10 +12,10 @@
 
 using namespace std;
 
-// Файл для логирования действий пользователя.
+// Общий файл логирования действий пользователя.
 ofstream log_fayl("log.txt");
 
-// Функция защиты от некорректного ввода.
+// Проверка ввода целых чисел.
 int vvod_celogo(int min_znachenie, int max_znachenie) {
     int chislo;
 
@@ -24,14 +23,16 @@ int vvod_celogo(int min_znachenie, int max_znachenie) {
         cout << "Ошибка! Введите число от " << min_znachenie
             << " до " << max_znachenie << ": ";
         cin.clear();
-        while (cin.get() != '\n');
+        cin.ignore(10000, '\n');
     }
 
     log_fayl << chislo << endl;
+    log_fayl.flush();
+
     return chislo;
 }
 
-// Функция защиты от некорректного ввода.
+// Проверка ввода дробных чисел.
 double vvod_drobnogo(double min_znachenie, double max_znachenie) {
     double chislo;
 
@@ -39,17 +40,31 @@ double vvod_drobnogo(double min_znachenie, double max_znachenie) {
         cout << "Ошибка! Введите число от " << min_znachenie
             << " до " << max_znachenie << ": ";
         cin.clear();
-        while (cin.get() != '\n');
+        cin.ignore(10000, '\n');
     }
 
     log_fayl << chislo << endl;
+    log_fayl.flush();
+
     return chislo;
+}
+
+// Ввод строки с автоматической записью в лог.
+string vvod_stroki() {
+    string stroka;
+
+    cin >> ws;
+    getline(cin, stroka);
+
+    log_fayl << stroka << endl;
+    log_fayl.flush();
+
+    return stroka;
 }
 
 // Просмотр всех объектов.
 void prosmotr(const unordered_map<int, Truba>& trubi,
     const unordered_map<int, Stanciya>& stancii) {
-
     cout << "\n=== СПИСОК ТРУБ ===\n";
     cout << "\nСПИСОК ТРУБ\n";
 
@@ -78,13 +93,8 @@ void prosmotr(const unordered_map<int, Truba>& trubi,
 // Сохранение труб и КС в один файл.
 void sohranit(const unordered_map<int, Truba>& trubi,
     const unordered_map<int, Stanciya>& stancii) {
-
-    string imya_fayla;
-
-    cout << "Введите название файла для сохранения: ";
-    cin >> ws;
-    getline(cin, imya_fayla);
-    log_fayl << imya_fayla << endl;
+    cout << "Введите название файла для сохранения (например, dannie.txt): ";
+    string imya_fayla = vvod_stroki();
 
     ofstream fayl(imya_fayla);
 
@@ -112,13 +122,8 @@ void sohranit(const unordered_map<int, Truba>& trubi,
 // Загрузка труб и КС из файла.
 void zagruzit(unordered_map<int, Truba>& trubi,
     unordered_map<int, Stanciya>& stancii) {
-
-    string imya_fayla;
-
-    cout << "Введите название файла для загрузки: ";
-    cin >> ws;
-    getline(cin, imya_fayla);
-    log_fayl << imya_fayla << endl;
+    cout << "Введите название файла для загрузки (например, dannie.txt): ";
+    string imya_fayla = vvod_stroki();
 
     ifstream fayl(imya_fayla);
 
@@ -176,14 +181,11 @@ void zagruzit(unordered_map<int, Truba>& trubi,
 
 // Главное меню.
 int main() {
-
 #ifdef _WIN32
-    // Ввод и вывод консоли Windows в кодировке UTF-8.
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF8");
 #else
-    // Использование системной UTF-8-локали в других операционных системах.
     setlocale(LC_ALL, "");
 #endif
 
@@ -206,13 +208,11 @@ int main() {
         cout << "10. Сохранить\n";
         cout << "11. Загрузить\n";
         cout << "0. Выход\n";
-
         cout << "Выберите действие: ";
 
         vibor_menyu = vvod_celogo(0, 11);
 
         switch (vibor_menyu) {
-
         case 1:
             dobavit_trubu(trubi);
             break;

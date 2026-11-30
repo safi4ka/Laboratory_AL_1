@@ -5,20 +5,24 @@ using namespace std;
 
 int Stanciya::nextId = 1;
 
+// Конструктор по умолчанию.
 Stanciya::Stanciya()
     : id(0), nazvanie(""), vsego_cehov(0), rabochih_cehov(0), klass(0) {
 }
 
+// Конструктор с параметрами.
 Stanciya::Stanciya(const string& nazvanie, int vsego_cehov,
     int rabochih_cehov, int klass)
     : id(nextId++), nazvanie(nazvanie), vsego_cehov(vsego_cehov),
     rabochih_cehov(rabochih_cehov), klass(klass) {
 }
 
+// Вычисление процента незадействованных цехов.
 double Stanciya::getProcentNezadeystvovannyhCehov() const {
     return (vsego_cehov - rabochih_cehov) * 100.0 / vsego_cehov;
 }
 
+// Запуск одного цеха.
 bool Stanciya::zapustit_ceh() {
     if (rabochih_cehov >= vsego_cehov) {
         return false;
@@ -28,6 +32,7 @@ bool Stanciya::zapustit_ceh() {
     return true;
 }
 
+// Остановка одного цеха.
 bool Stanciya::ostanovit_ceh() {
     if (rabochih_cehov <= 0) {
         return false;
@@ -37,7 +42,7 @@ bool Stanciya::ostanovit_ceh() {
     return true;
 }
 
-// Сохранение станции в прежнем текстовом формате.
+// Сохранение станции в текстовый файл.
 void Stanciya::save(ostream& fayl) const {
     fayl << id << endl;
     fayl << nazvanie << endl;
@@ -53,6 +58,7 @@ bool Stanciya::load(istream& fayl) {
     }
 
     fayl >> ws;
+
     if (!getline(fayl, nazvanie)) {
         return false;
     }
@@ -84,12 +90,9 @@ void pokazat_stanciyu(int id, const Stanciya& stanciya) {
 
 // Добавление компрессорной станции.
 void dobavit_stanciyu(unordered_map<int, Stanciya>& stancii) {
-    string nazvanie;
-
     cout << "Введите название станции: ";
-    cin >> ws;
-    getline(cin, nazvanie);
-    log_fayl << nazvanie << endl;
+
+    string nazvanie = vvod_stroki();
 
     cout << "Введите всего цехов: ";
     int vsego_cehov = vvod_celogo(1, 100);
@@ -101,7 +104,9 @@ void dobavit_stanciyu(unordered_map<int, Stanciya>& stancii) {
     int klass = vvod_celogo(1, 5);
 
     Stanciya stanciya(nazvanie, vsego_cehov, rabochih_cehov, klass);
+
     int id = stanciya.getId();
+
     stancii.emplace(id, stanciya);
 
     cout << "Станция успешно добавлена! Её ID: " << id << "\n";
@@ -115,15 +120,18 @@ void redaktirovat_stanciyu(unordered_map<int, Stanciya>& stancii) {
     }
 
     cout << "Введите ID станции для редактирования: ";
+
     int id = vvod_celogo(1, 100000);
 
     auto it = stancii.find(id);
+
     if (it == stancii.end()) {
         cout << "Ошибка: Станция с таким ID не найдена!\n";
         return;
     }
 
     cout << "1 - Запустить цех, 2 - Остановить цех. Ваш выбор: ";
+
     int deystvie = vvod_celogo(1, 2);
 
     if (deystvie == 1) {
@@ -152,6 +160,7 @@ void udalit_stanciyu(unordered_map<int, Stanciya>& stancii) {
     }
 
     cout << "Введите ID станции для удаления: ";
+
     int id = vvod_celogo(1, 100000);
 
     if (stancii.erase(id)) {
@@ -173,16 +182,15 @@ void poisk_stanciy(unordered_map<int, Stanciya>& stancii) {
     cout << "1 - По названию\n";
     cout << "2 - По проценту незадействованных цехов\n";
     cout << "Ваш выбор: ";
+
     int vibor = vvod_celogo(1, 2);
 
     set<int> naydennie_id;
 
     if (vibor == 1) {
-        string poisk_nazvanie;
         cout << "Введите название (или часть названия) станции: ";
-        cin >> ws;
-        getline(cin, poisk_nazvanie);
-        log_fayl << poisk_nazvanie << endl;
+
+        string poisk_nazvanie = vvod_stroki();
 
         for (const auto& para : stancii) {
             if (para.second.getNazvanie().find(poisk_nazvanie) != string::npos) {
@@ -192,8 +200,11 @@ void poisk_stanciy(unordered_map<int, Stanciya>& stancii) {
     }
     else {
         cout << "Введите процент незадействованных цехов (0 - 100): ";
+
         double zadanniy_procent = vvod_drobnogo(0.0, 100.0);
+
         cout << "Условие (1 - Больше или равно, 2 - Меньше или равно, 3 - Точно равно): ";
+
         int uslovie = vvod_celogo(1, 3);
 
         for (const auto& para : stancii) {
@@ -206,7 +217,6 @@ void poisk_stanciy(unordered_map<int, Stanciya>& stancii) {
                 naydennie_id.insert(para.first);
             }
             else if (uslovie == 3 && (int)procent == (int)zadanniy_procent) {
-                // Сохраняется исходное сравнение целых частей процентов.
                 naydennie_id.insert(para.first);
             }
         }
