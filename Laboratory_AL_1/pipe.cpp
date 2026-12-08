@@ -63,13 +63,13 @@ void dobavit_trubu(unordered_map<int, Truba>& trubi) {
     string nazvanie = vvod_stroki();
 
     cout << "Введите длину (км): ";
-    double dlina = vvod_drobnogo(0.1, 100000.0);
+    double dlina = vvod_chisla(0.1, 100000.0);
 
     cout << "Введите диаметр (мм): ";
-    int diametr = vvod_celogo(10, 5000);
+    int diametr = vvod_chisla(10, 5000);
 
     cout << "Труба в ремонте? (1 - да, 0 - нет): ";
-    bool v_remonte = vvod_celogo(0, 1);
+    bool v_remonte = vvod_chisla(0, 1);
 
     Truba truba(nazvanie, dlina, diametr);
     truba.setRepair(v_remonte);
@@ -89,7 +89,7 @@ void redaktirovat_trubu(unordered_map<int, Truba>& trubi) {
     }
 
     cout << "Введите ID трубы для редактирования: ";
-    int id = vvod_celogo(1, 100000);
+    int id = vvod_chisla(1, 100000);
 
     auto it = trubi.find(id);
 
@@ -102,7 +102,7 @@ void redaktirovat_trubu(unordered_map<int, Truba>& trubi) {
         << (it->second.isInRepair() ? 1 : 0)
         << "). Введите 1 (да) или 0 (нет): ";
 
-    it->second.setRepair(vvod_celogo(0, 1));
+    it->second.setRepair(vvod_chisla(0, 1));
 
     cout << "Статус трубы обновлен!\n";
 }
@@ -115,7 +115,7 @@ void udalit_trubu(unordered_map<int, Truba>& trubi) {
     }
 
     cout << "Введите ID трубы для удаления: ";
-    int id = vvod_celogo(1, 100000);
+    int id = vvod_chisla(1, 100000);
 
     if (trubi.erase(id)) {
         cout << "Труба с ID " << id << " удалена!\n";
@@ -136,7 +136,7 @@ void paketnoe_redaktirovanie_trub(
     cout << "0 - Ничего не делать (вернуться в меню)\n";
     cout << "Ваш выбор: ";
 
-    int deystvie = vvod_celogo(0, 2);
+    int deystvie = vvod_chisla(0, 2);
 
     if (deystvie == 0) {
         return;
@@ -146,7 +146,7 @@ void paketnoe_redaktirovanie_trub(
     cout << "2 - Выбрать конкретные трубы по ID\n";
     cout << "Ваш выбор: ";
 
-    int rezhim = vvod_celogo(1, 2);
+    int rezhim = vvod_chisla(1, 2);
 
     set<int> vibrannie_id;
 
@@ -157,7 +157,7 @@ void paketnoe_redaktirovanie_trub(
         while (true) {
             cout << "Введите ID трубы из найденных (0 - завершить выбор): ";
 
-            int id = vvod_celogo(0, 100000);
+            int id = vvod_chisla(0, 100000);
 
             if (id == 0) {
                 break;
@@ -181,7 +181,7 @@ void paketnoe_redaktirovanie_trub(
     if (deystvie == 1) {
         cout << "Установить статус 'в ремонте' для выбранных труб? (1 - да, 0 - нет): ";
 
-        bool noviy_status = vvod_celogo(0, 1);
+        bool noviy_status = vvod_chisla(0, 1);
 
         for (int id : vibrannie_id) {
             trubi.at(id).setRepair(noviy_status);
@@ -210,7 +210,7 @@ void poisk_trub(unordered_map<int, Truba>& trubi) {
     cout << "2 - По признаку 'в ремонте'\n";
     cout << "Ваш выбор: ";
 
-    int vibor = vvod_celogo(1, 2);
+    int vibor = vvod_chisla(1, 2);
 
     set<int> naydennie_id;
 
@@ -228,7 +228,7 @@ void poisk_trub(unordered_map<int, Truba>& trubi) {
     else {
         cout << "Искать трубы в ремонте? (1 - да, 0 - нет): ";
 
-        bool poisk_remont = vvod_celogo(0, 1);
+        bool poisk_remont = vvod_chisla(0, 1);
 
         for (const auto& para : trubi) {
             if (para.second.isInRepair() == poisk_remont) {

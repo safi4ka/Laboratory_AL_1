@@ -15,50 +15,12 @@ using namespace std;
 // Общий файл логирования действий пользователя.
 ofstream log_fayl("log.txt");
 
-// Проверка ввода целых чисел.
-int vvod_celogo(int min_znachenie, int max_znachenie) {
-    int chislo;
-
-    while (!(cin >> chislo) || chislo < min_znachenie || chislo > max_znachenie) {
-        cout << "Ошибка! Введите число от " << min_znachenie
-            << " до " << max_znachenie << ": ";
-        cin.clear();
-        cin.ignore(10000, '\n');
-    }
-
-    log_fayl << chislo << endl;
-    log_fayl.flush();
-
-    return chislo;
-}
-
-// Проверка ввода дробных чисел.
-double vvod_drobnogo(double min_znachenie, double max_znachenie) {
-    double chislo;
-
-    while (!(cin >> chislo) || chislo < min_znachenie || chislo > max_znachenie) {
-        cout << "Ошибка! Введите число от " << min_znachenie
-            << " до " << max_znachenie << ": ";
-        cin.clear();
-        cin.ignore(10000, '\n');
-    }
-
-    log_fayl << chislo << endl;
-    log_fayl.flush();
-
-    return chislo;
-}
-
-// Ввод строки с автоматической записью в лог.
+// автоматический лог
 string vvod_stroki() {
     string stroka;
-
     cin >> ws;
     getline(cin, stroka);
-
     log_fayl << stroka << endl;
-    log_fayl.flush();
-
     return stroka;
 }
 
@@ -210,7 +172,7 @@ int main() {
         cout << "0. Выход\n";
         cout << "Выберите действие: ";
 
-        vibor_menyu = vvod_celogo(0, 11);
+        vibor_menyu = vvod_chisla(0, 11);
 
         switch (vibor_menyu) {
         case 1:

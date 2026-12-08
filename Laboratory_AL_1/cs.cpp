@@ -95,13 +95,13 @@ void dobavit_stanciyu(unordered_map<int, Stanciya>& stancii) {
     string nazvanie = vvod_stroki();
 
     cout << "Введите всего цехов: ";
-    int vsego_cehov = vvod_celogo(1, 100);
+    int vsego_cehov = vvod_chisla(1, 100);
 
     cout << "Введите рабочих цехов: ";
-    int rabochih_cehov = vvod_celogo(0, vsego_cehov);
+    int rabochih_cehov = vvod_chisla(0, vsego_cehov);
 
     cout << "Введите класс станции (1-5): ";
-    int klass = vvod_celogo(1, 5);
+    int klass = vvod_chisla(1, 5);
 
     Stanciya stanciya(nazvanie, vsego_cehov, rabochih_cehov, klass);
 
@@ -121,7 +121,7 @@ void redaktirovat_stanciyu(unordered_map<int, Stanciya>& stancii) {
 
     cout << "Введите ID станции для редактирования: ";
 
-    int id = vvod_celogo(1, 100000);
+    int id = vvod_chisla(1, 100000);
 
     auto it = stancii.find(id);
 
@@ -132,7 +132,7 @@ void redaktirovat_stanciyu(unordered_map<int, Stanciya>& stancii) {
 
     cout << "1 - Запустить цех, 2 - Остановить цех. Ваш выбор: ";
 
-    int deystvie = vvod_celogo(1, 2);
+    int deystvie = vvod_chisla(1, 2);
 
     if (deystvie == 1) {
         if (it->second.zapustit_ceh()) {
@@ -161,7 +161,7 @@ void udalit_stanciyu(unordered_map<int, Stanciya>& stancii) {
 
     cout << "Введите ID станции для удаления: ";
 
-    int id = vvod_celogo(1, 100000);
+    int id = vvod_chisla(1, 100000);
 
     if (stancii.erase(id)) {
         cout << "Станция с ID " << id << " удалена!\n";
@@ -183,7 +183,7 @@ void poisk_stanciy(unordered_map<int, Stanciya>& stancii) {
     cout << "2 - По проценту незадействованных цехов\n";
     cout << "Ваш выбор: ";
 
-    int vibor = vvod_celogo(1, 2);
+    int vibor = vvod_chisla(1, 2);
 
     set<int> naydennie_id;
 
@@ -201,11 +201,11 @@ void poisk_stanciy(unordered_map<int, Stanciya>& stancii) {
     else {
         cout << "Введите процент незадействованных цехов (0 - 100): ";
 
-        double zadanniy_procent = vvod_drobnogo(0.0, 100.0);
+        double zadanniy_procent = vvod_chisla(0.0, 100.0);
 
         cout << "Условие (1 - Больше или равно, 2 - Меньше или равно, 3 - Точно равно): ";
 
-        int uslovie = vvod_celogo(1, 3);
+        int uslovie = vvod_chisla(1, 3);
 
         for (const auto& para : stancii) {
             double procent = para.second.getProcentNezadeystvovannyhCehov();
